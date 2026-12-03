@@ -11,7 +11,7 @@ requires-python = ">=3.11,<3.15"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-dynamic = ["version"]
+version = "0.13.0a0+vllm034"
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
@@ -83,9 +83,6 @@ deploy = [
 # Cap at <1.32 so `uv build` emits 2.4 until the deploy stack (twine) moves up.
 requires = ["hatchling<1.32", "hatch-vcs"]
 build-backend = "hatchling.build"
-
-[tool.hatch.version]
-source = "vcs"
 
 [tool.hatch.build.hooks.vcs]
 version-file = "src/optimum/rbln/__version__.py"
