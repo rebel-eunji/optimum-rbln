@@ -116,6 +116,12 @@ def build_qwen_mrope_lookup(rotary_emb: _RotaryEmbedding, max_seq_len: int) -> Q
     return rotary_emb
 
 
+def qwen_vit_rotary_freqs(dim: int, max_seq_len: int) -> torch.Tensor:
+    """Build the per-axis frequency table used by compiled Qwen2-VL vision graphs."""
+    inv_freq = 1.0 / (10000.0 ** (torch.arange(0, dim, 2, dtype=torch.float32) / dim))
+    return torch.arange(max_seq_len).unsqueeze(-1) * inv_freq
+
+
 def qwen_vit_rot_pos_ids(grid_thw: torch.Tensor, spatial_merge_size: int) -> torch.Tensor:
     """(h, w) rotary position ids per patch, merge-block ordered (mirrors HF ViT rot_pos_emb)."""
     pos_ids = []
